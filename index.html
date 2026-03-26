@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenerife Tourism Dashboard</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #EAE8E3;
+            --stage-glow: #F9F8F6;
+            --text-base: #1A1A1A;
+            --text-muted: #666666;
+            
+            --th-red: #DF4333;
+            --th-red-tint: #FDECEA;
+            
+            --th-olive: #6A7008;
+            --th-olive-tint: #F3F4D8;
+            
+            --th-brown: #51341C;
+            --th-brown-tint: #E8DDCD;
+            
+            --th-blue: #3D63D1;
+            --th-blue-tint: #E5ECFE;
+            
+            --th-pink: #CC1B77;
+            --th-pink-tint: #FCE6F1;
+            
+            --line-light: rgba(0,0,0,0.08);
+            --line-dark: rgba(0,0,0,0.8);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-base);
+            background-image: radial-gradient(circle at 50% 15%, var(--stage-glow) 0%, transparent 70%);
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        
+        @keyframes breathe {
+            0% { transform: scale(1) translateY(0); }
+            100% { transform: scale(1.02) translateY(-6px); }
+        }
+
+        .hover-breathe:hover {
+            animation: breathe 3s ease-in-out infinite alternate;
+        }
+
+        .shadow-theatrical-red {
+            filter: drop-shadow(0px 15px 30px rgba(223, 67, 51, 0.15)) drop-shadow(0px 0px 4px rgba(223, 67, 51, 0.2));
+        }
+        
+        .shadow-theatrical-olive {
+            filter: drop-shadow(0px 15px 30px rgba(106, 112, 8, 0.15)) drop-shadow(0px 0px 4px rgba(106, 112, 8, 0.2));
+        }
+
+        
+        .capsule {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 28px;
+            padding: 0 16px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: transform 0.2s ease;
+        }
+        
+        .capsule:hover {
+            transform: scale(1.05);
+        }
+
+        .capsule-red { background-color: var(--th-red-tint); color: var(--th-red); border: 1px solid var(--th-red); }
+        .capsule-olive { background-color: var(--th-olive-tint); color: var(--th-olive); border: 1px solid var(--th-olive); }
+        .capsule-brown { background-color: var(--th-brown-tint); color: var(--th-brown); border: 1px solid var(--th-brown); }
+        .capsule-blue { background-color: var(--th-blue-tint); color: var(--th-blue); border: 1px solid var(--th-blue); }
+        .capsule-pink { background-color: var(--th-pink-tint); color: var(--th-pink); border: 1px solid var(--th-pink); }
+
+        
+        .playbill-eyebrow {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--th-red);
+        }
+
+        .table-row-hover {
+            transition: background-color 0.2s ease;
+        }
+        .table-row-hover:hover {
+            background-color: rgba(255,255,255,0.4);
+        }
+
+        
+        .dark-stage {
+            background-color: var(--th-brown);
+            color: var(--th-brown-tint);
+        }
+        .dark-stage .line-light { border-color: rgba(232, 221, 205, 0.15); }
+        .dark-stage .line-dark { border-color: var(--th-brown-tint); }
+        .dark-stage .table-row-hover:hover { background-color: rgba(0,0,0,0.2); }
+        .dark-stage .text-muted { color: rgba(232, 221, 205, 0.6); }
+
+        
+        .arrow-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-base);
+            transition: opacity 0.2s;
+        }
+        .arrow-link:hover { opacity: 0.6; }
+        .arrow-link::after { content: '→'; font-family: monospace; font-size: 14px; }
+        .dark-stage .arrow-link { color: var(--th-brown-tint); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    
+    <header class="flex justify-between items-center py-8 px-12 border-b" style="border-color: var(--line-light);">
+        <div class="flex items-center gap-2 text-[22px] font-medium tracking-tight text-[#111]">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6">
+                <path d="M2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12" stroke="currentColor" stroke-width="2"></path>
+                <path d="M2 22L12 12L22 22" stroke="currentColor" stroke-width="2"></path>
+            </svg>
+            tenerife
+        </div>
+        <nav class="flex gap-10 text-[12px] uppercase tracking-[0.05em] font-medium">
+            <a href="#" class="hover:text-black/60 transition-colors">Dashboard</a>
+            <a href="#" class="hover:text-black/60 transition-colors">Guides</a>
+            <a href="#" class="hover:text-black/60 transition-colors">Events</a>
+            <a href="#" class="hover:text-black/60 transition-colors">Saved</a>
+        </nav>
+    </header>
+
+    <main class="max-w-[1500px] w-full mx-auto px-12 flex-1">
+        
+        
+        <section class="py-24 border-b mb-16" style="border-color: var(--line-light);">
+            <div class="playbill-eyebrow mb-4">Act I — Overview</div>
+            <h1 class="text-[clamp(3rem,6vw,5.5rem)] leading-[1] tracking-[-0.04em] font-normal mb-12">
+                Island<br>Intelligence
+            </h1>
+            <div class="flex gap-20">
+                <div>
+                    <span class="text-[11px] uppercase tracking-[0.08em] font-medium" style="color: var(--th-olive);">Location</span>
+                    <p class="mt-2 text-[15px]">Canary Islands, ES</p>
+                </div>
+                <div>
+                    <span class="text-[11px] uppercase tracking-[0.08em] font-medium" style="color: var(--th-blue);">Active Guides</span>
+                    <p class="mt-2 text-[15px]">24 Curated Lists</p>
+                </div>
+                <div>
+                    <span class="text-[11px] uppercase tracking-[0.08em] font-medium" style="color: var(--th-pink);">Upcoming</span>
+                    <p class="mt-2 text-[15px]">112 Events</p>
+                </div>
+            </div>
+        </section>
+
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-24 pb-24">
+            
+            
+            <div class="col-span-1 lg:col-span-8 flex flex-col gap-24">
+                
+                
+                <div>
+                    <div class="flex justify-between items-baseline mb-8">
+                        <h2 class="text-[2.5rem] leading-[1.1] tracking-[-0.03em] font-normal">What to do this weekend</h2>
+                        <a href="#" class="arrow-link">View Full Calendar</a>
+                    </div>
+                    
+                    <div class="flex flex-col">
+                        
+                        <div class="flex pb-4 border-b mb-2 text-[11px] uppercase tracking-[0.05em] font-medium text-gray-500" style="border-color: var(--line-dark);">
+                            <div class="w-[120px] flex-none">Date</div>
+                            <div class="flex-1 pr-6">Event</div>
+                            <div class="w-[180px] flex-none">Location</div>
+                            <div class="w-[120px] flex-none text-right">Type</div>
+                        </div>
+                        
+                        
+                        <a href="#" class="flex items-center py-5 border-b table-row-hover group" style="border-color: var(--line-light);">
+                            <div class="w-[120px] flex-none text-[14px]">Oct 27</div>
+                            <div class="flex-1 pr-6 text-[16px] font-medium group-hover:text-[#DF4333] transition-colors">Plenilunio Santa Cruz</div>
+                            <div class="w-[180px] flex-none text-[14px]" style="color: var(--text-muted);">Santa Cruz Center</div>
+                            <div class="w-[120px] flex-none flex justify-end">
+                                <span class="capsule capsule-red">Festival</span>
+                            </div>
+                        </a>
+                        <a href="#" class="flex items-center py-5 border-b table-row-hover group" style="border-color: var(--line-light);">
+                            <div class="w-[120px] flex-none text-[14px]">Oct 27</div>
+                            <div class="flex-1 pr-6 text-[16px] font-medium group-hover:text-[#6A7008] transition-colors">Teide Stargazing Experience</div>
+                            <div class="w-[180px] flex-none text-[14px]" style="color: var(--text-muted);">Teide National Park</div>
+                            <div class="w-[120px] flex-none flex justify-end">
+                                <span class="capsule capsule-olive">Nature</span>
+                            </div>
+                        </a>
+                        <a href="#" class="flex items-center py-5 border-b table-row-hover group" style="border-color: var(--line-light);">
+                            <div class="w-[120px] flex-none text-[14px]">Oct 28</div>
+                            <div class="flex-1 pr-6 text-[16px] font-medium group-hover:text-[#CC1B77] transition-colors">Siam Park Night Market</div>
+                            <div class="w-[180px] flex-none text-[14px]" style="color: var(--text-muted);">Costa Adeje</div>
+                            <div class="w-[120px] flex-none flex justify-end">
+                                <span class="capsule capsule-pink">Nightlife</span>
+                            </div>
+                        </a>
+                        <a href="#" class="flex items-center py-5 border-b table-row-hover group" style="border-color: var(--line-light);">
+                            <div class="w-[120px] flex-none text-[14px]">Oct 28</div>
+                            <div class="flex-1 pr-6 text-[16px] font-medium group-hover:text-[#3D63D1] transition-colors">Anaga Rural Trail Run</div>
+                            <div class="w-[180px] flex-none text-[14px]" style="color: var(--text-muted);">Anaga Biosphere</div>
+                            <div class="w-[120px] flex-none flex justify-end">
+                                <span class="capsule capsule-blue">Sport</span>
+                            </div>
+                        </a>
+                        <a href="#" class="flex items-center py-5 border-b table-row-hover group" style="border-color: var(--line-light);">
+                            <div class="w-[120px] flex-none text-[14px]">Oct 29</div>
+                            <div class="flex-1 pr-6 text-[16px] font-medium group-hover:text-[#51341C] transition-colors">Sunday Farmers Market</div>
+                            <div class="w-[180px] flex-none text-[14px]" style="color: var(--text-muted);">Tegueste</div>
+                            <div class="w-[120px] flex-none flex justify-end">
+                                <span class="capsule capsule-brown">Market</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                
+                <div>
+                    <div class="flex justify-between items-baseline mb-8 pt-8 border-t" style="border-color: var(--line-dark);">
+                        <h2 class="text-[2.5rem] leading-[1.1] tracking-[-0.03em] font-normal">Latest Dispatch</h2>
+                        <a href="#" class="arrow-link">All Articles</a>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-12">
+                        <a href="#" class="flex flex-col gap-5 group block">
+                            <div class="w-full aspect-[4/3] rounded-[2rem] overflow-hidden bg-white/50 shadow-theatrical-red hover-breathe relative">
+                                
+                                <div class="absolute inset-0 shadow-[inset_-5px_0_10px_rgba(0,0,0,0.03)] z-10 pointer-events-none rounded-[2rem]"></div>
+                                <img src="https://images.unsplash.com/photo-1590487311756-31a81451f50a?auto=format&amp;fit=crop&amp;q=80&amp;w=800" alt="Benijo Beach" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            </div>
+                            <div>
+                                <span class="playbill-eyebrow block mb-2">Nature / North</span>
+                                <h3 class="text-[1.25rem] leading-[1.3] tracking-[-0.02em] text-[#1A1A1A]">The dark sands of Playa de Benijo at sunset</h3>
+                            </div>
+                        </a>
+                        <a href="#" class="flex flex-col gap-5 group block">
+                            <div class="w-full aspect-[4/3] rounded-[2rem] overflow-hidden bg-white/50 shadow-theatrical-olive hover-breathe relative">
+                                <div class="absolute inset-0 shadow-[inset_-5px_0_10px_rgba(0,0,0,0.03)] z-10 pointer-events-none rounded-[2rem]"></div>
+                                <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&amp;fit=crop&amp;q=80&amp;w=800" alt="Teide Volcano" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            </div>
+                            <div>
+                                <span class="playbill-eyebrow block mb-2" style="color: var(--th-olive);">Guide / Elevation</span>
+                                <h3 class="text-[1.25rem] leading-[1.3] tracking-[-0.02em] text-[#1A1A1A]">Summiting El Teide: Logistics and permits explained</h3>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            
+            <div class="col-span-1 lg:col-span-4 flex flex-col gap-16">
+                
+                
+                <div>
+                    <span class="text-[11px] font-semibold uppercase tracking-[0.1em] mb-4 block" style="color: var(--th-pink);">Curated Guide</span>
+                    <h3 class="text-[1.5rem] tracking-[-0.02em] mb-6">Best Sushi in South Tenerife</h3>
+                    
+                    <div class="flex flex-col">
+                        <div class="flex pb-4 border-b mb-2 text-[11px] uppercase tracking-[0.05em] font-medium text-gray-500" style="border-color: var(--line-light);">
+                            <div>Top Rated</div>
+                        </div>
+                        
+                        <a href="#" class="flex items-center py-4 border-b table-row-hover group" style="border-color: var(--line-light);">
+                            <div class="w-[48px] h-[48px] rounded-full overflow-hidden mr-4 flex-none border border-black/5">
+                                <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&amp;fit=crop&amp;q=80&amp;w=200" alt="Sushi" class="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all">
+                            </div>
+                            <div class="flex-1 pr-4">
+                                <div class="text-[15px] font-medium">Kabuki Abama</div>
+                                <div class="text-[12px] mt-1" style="color: var(--text-muted);">Michelin Starred</div>
+                            </div>
+                            <div class="text-[11px] uppercase tracking-[0.05em] text-right font-medium text-gray-500">Guía de Isora</div>
+                        </a>
+                        <a href="#" class="flex items-center py-4 border-b table-row-hover group" style="border-color: var(--line-light);">
+                            <div class="w-[48px] h-[48px] rounded-full overflow-hidden mr-4 flex-none border border-black/5">
+                                <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&amp;fit=crop&amp;q=80&amp;w=200" alt="Sushi" class="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all">
+                            </div>
+                            <div class="flex-1 pr-4">
+                                <div class="text-[15px] font-medium">Kensei</div>
+                                <div class="text-[12px] mt-1" style="color: var(--text-muted);">Contemporary Japanese</div>
+                            </div>
+                            <div class="text-[11px] uppercase tracking-[0.05em] text-right font-medium text-gray-500">Costa Adeje</div>
+                        </a>
+                        <a href="#" class="flex items-center py-4 border-b table-row-hover group" style="border-color: var(--line-light);">
+                            <div class="w-[48px] h-[48px] rounded-full overflow-hidden mr-4 flex-none border border-black/5">
+                                <img src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&amp;fit=crop&amp;q=80&amp;w=200" alt="Sushi" class="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all">
+                            </div>
+                            <div class="flex-1 pr-4">
+                                <div class="text-[15px] font-medium">Sensu</div>
+                                <div class="text-[12px] mt-1" style="color: var(--text-muted);">Premium Omakase</div>
+                            </div>
+                            <div class="text-[11px] uppercase tracking-[0.05em] text-right font-medium text-gray-500">Adeje</div>
+                        </a>
+                    </div>
+                </div>
+
+                
+                <div>
+                    <span class="text-[11px] font-semibold uppercase tracking-[0.1em] mb-4 block" style="color: var(--th-brown);">Curated Guide</span>
+                    <h3 class="text-[1.5rem] tracking-[-0.02em] mb-6">Elite All-You-Can-Eat Buffets</h3>
+                    
+                    <div class="flex flex-col">
+                        <div class="flex pb-4 border-b mb-2 text-[11px] uppercase tracking-[0.05em] font-medium text-gray-500" style="border-color: var(--line-light);">
+                            <div class="flex-1 pr-4">Venue</div>
+                            <div class="w-[100px] text-right">Focus</div>
+                        </div>
+                        
+                        <a href="#" class="flex items-center py-4 border-b table-row-hover group" style="border-color: var(--line-light);">
+                            <div class="flex-1 pr-4 text-[15px] font-medium group-hover:text-[#51341C] transition-colors">Iberostar Selection Anthelia</div>
+                            <div class="w-[100px] text-right text-[11px] uppercase tracking-[0.05em] text-gray-500 font-medium">Seafood</div>
+                        </a>
+                        <a href="#" class="flex items-center py-4 border-b table-row-hover group" style="border-color: var(--line-light);">
+                            <div class="flex-1 pr-4 text-[15px] font-medium group-hover:text-[#51341C] transition-colors">Hard Rock Hotel Sessions</div>
+                            <div class="w-[100px] text-right text-[11px] uppercase tracking-[0.05em] text-gray-500 font-medium">International</div>
+                        </a>
+                        <a href="#" class="flex items-center py-4 border-b table-row-hover group" style="border-color: var(--line-light);">
+                            <div class="flex-1 pr-4 text-[15px] font-medium group-hover:text-[#51341C] transition-colors">Hotel Botánico</div>
+                            <div class="w-[100px] text-right text-[11px] uppercase tracking-[0.05em] text-gray-500 font-medium">Asian/Local</div>
+                        </a>
+                        <a href="#" class="flex items-center py-4 border-b table-row-hover group" style="border-color: var(--line-light);">
+                            <div class="flex-1 pr-4 text-[15px] font-medium group-hover:text-[#51341C] transition-colors">Bahía del Duque</div>
+                            <div class="w-[100px] text-right text-[11px] uppercase tracking-[0.05em] text-gray-500 font-medium">Gourmet</div>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    
+    <section class="dark-stage py-24 mt-auto w-full">
+        <div class="max-w-[1500px] mx-auto px-12">
+            <div class="flex justify-between items-baseline mb-12">
+                <h2 class="text-[2.5rem] leading-[1.1] tracking-[-0.03em] font-normal">Cultural Exhibitions &amp; Activities</h2>
+                <a href="#" class="arrow-link">Cultural Calendar</a>
+            </div>
+
+            <div class="flex flex-col">
+                
+                <div class="flex pb-4 border-b mb-2 text-[11px] uppercase tracking-[0.05em] font-medium text-muted line-dark">
+                    <div class="w-[140px] flex-none">Status</div>
+                    <div class="flex-1 pr-6">Exhibition / Activity</div>
+                    <div class="w-[200px] flex-none">Venue</div>
+                    <div class="w-[120px] flex-none text-right">Duration</div>
+                </div>
+                
+                
+                <a href="#" class="flex items-center py-5 border-b line-light table-row-hover">
+                    <div class="w-[140px] flex-none text-[14px]">Ongoing</div>
+                    <div class="flex-1 pr-6 text-[16px] font-medium">Óscar Domínguez Collection</div>
+                    <div class="w-[200px] flex-none text-[14px] text-muted">TEA Tenerife</div>
+                    <div class="w-[120px] flex-none text-right text-[11px] uppercase tracking-[0.05em] text-muted font-medium">Permanent</div>
+                </a>
+                <a href="#" class="flex items-center py-5 border-b line-light table-row-hover">
+                    <div class="w-[140px] flex-none text-[14px]">Opens Nov 1</div>
+                    <div class="flex-1 pr-6 text-[16px] font-medium">Contemporary Canarian Sculpture</div>
+                    <div class="w-[200px] flex-none text-[14px] text-muted">Cabrera Pinto Institute</div>
+                    <div class="w-[120px] flex-none text-right text-[11px] uppercase tracking-[0.05em] text-muted font-medium">2 Months</div>
+                </a>
+                <a href="#" class="flex items-center py-5 border-b line-light table-row-hover">
+                    <div class="w-[140px] flex-none text-[14px] text-[#E8DDCD]">Booking Now</div>
+                    <div class="flex-1 pr-6 text-[16px] font-medium">Architecture Tour: Auditorio de Tenerife</div>
+                    <div class="w-[200px] flex-none text-[14px] text-muted">Santa Cruz</div>
+                    <div class="w-[120px] flex-none text-right text-[11px] uppercase tracking-[0.05em] text-muted font-medium">Daily</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+</body></html>
